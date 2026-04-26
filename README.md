@@ -2,7 +2,7 @@
 
 Proyecto académico sobre modelos basados en agentes usando Mesa en Python. Se modificaron dos modelos clásicos de los ejemplos oficiales de Mesa para introducir nuevas variables, ejecutar versiones modificadas, visualizar resultados y explicar cómo reglas locales a nivel micro pueden alterar patrones emergentes a nivel macro.
 
-Este repositorio no contiene el repositorio completo de Mesa. Contiene únicamente los archivos modificados necesarios para documentar y reproducir la entrega académica.
+Este repositorio no contiene el repositorio completo de Mesa. Contiene los modelos modificados como paquete Python local y scripts para instalar Mesa como dependencia dentro de `.venv`, sin depender de otro checkout local.
 
 ## Objetivo de la asignación
 
@@ -45,13 +45,24 @@ mesa-modelos-agentes/
 ├── README.md
 ├── documento_notebooklm_mesa.md
 ├── instrucciones_ejecucion.md
+├── pyproject.toml
+├── requirements.txt
+├── scripts/
+│   ├── setup.ps1
+│   ├── smoke_test.ps1
+│   ├── run_wolf_sheep.ps1
+│   └── run_schelling.ps1
 ├── modelos_modificados/
+│   ├── __init__.py
+│   ├── smoke_test.py
 │   ├── wolf_sheep/
+│   │   ├── __init__.py
 │   │   ├── agents.py
 │   │   ├── model.py
 │   │   ├── app.py
 │   │   └── Readme.md
 │   └── schelling/
+│       ├── __init__.py
 │       ├── agents.py
 │       ├── model.py
 │       ├── app.py
@@ -62,7 +73,7 @@ mesa-modelos-agentes/
     └── resultados/
 ```
 
-## Instalación y preparación
+## Instalación y preparación local
 
 Clone este repositorio académico:
 
@@ -71,34 +82,19 @@ git clone <URL_DEL_REPOSITORIO> mesa-modelos-agentes
 cd mesa-modelos-agentes
 ```
 
-Cree y active un entorno virtual:
+Instale todo dentro de este repositorio:
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
+.\scripts\setup.ps1
 ```
 
-Clone Mesa oficial como entorno de ejecución local:
+El script crea `.venv`, instala este paquete en modo editable e instala Mesa desde GitHub con dependencias recomendadas. La versión de Mesa queda fijada en `pyproject.toml` para reproducibilidad.
+
+Si PowerShell bloquea scripts, ejecute en esa terminal:
 
 ```powershell
-git clone https://github.com/mesa/mesa.git mesa-ejecucion
-```
-
-Instale Mesa y dependencias:
-
-```powershell
-cd mesa-ejecucion
-python -m pip install -U pip
-python -m pip install -e ".[rec]"
-python -m pip install pandas numpy matplotlib plotly
-cd ..
-```
-
-Copie los modelos modificados sobre las rutas oficiales de Mesa:
-
-```powershell
-Copy-Item ".\modelos_modificados\wolf_sheep\agents.py", ".\modelos_modificados\wolf_sheep\model.py", ".\modelos_modificados\wolf_sheep\app.py" -Destination ".\mesa-ejecucion\mesa\examples\advanced\wolf_sheep" -Force
-Copy-Item ".\modelos_modificados\schelling\agents.py", ".\modelos_modificados\schelling\model.py", ".\modelos_modificados\schelling\app.py" -Destination ".\mesa-ejecucion\mesa\examples\basic\schelling" -Force
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\scripts\setup.ps1
 ```
 
 ## Ejecución con Solara
@@ -106,24 +102,34 @@ Copy-Item ".\modelos_modificados\schelling\agents.py", ".\modelos_modificados\sc
 Ejecutar Wolf-Sheep Predation:
 
 ```powershell
-cd ".\mesa-ejecucion\mesa\examples\advanced\wolf_sheep"
-solara run app.py
+.\scripts\run_wolf_sheep.ps1
 ```
 
 Ejecutar Schelling Segregation:
 
 ```powershell
-cd ".\mesa-ejecucion\mesa\examples\basic\schelling"
-solara run app.py
+.\scripts\run_schelling.ps1
+```
+
+También se puede ejecutar manualmente desde la raíz, con `.venv` activado:
+
+```powershell
+solara run ".\modelos_modificados\wolf_sheep\app.py"
+solara run ".\modelos_modificados\schelling\app.py"
 ```
 
 ## Smoke test
 
-Desde la raíz `mesa-ejecucion`, con el entorno virtual activado:
+Desde la raíz del repositorio:
 
 ```powershell
-cd ".\mesa-ejecucion"
-python -c "from mesa.examples.advanced.wolf_sheep.model import WolfSheep, WolfSheepScenario; w=WolfSheep(scenario=WolfSheepScenario(rng=42)); w.step(); print('wolf_sheep_ok', len(w.agents)); from mesa.examples.basic.schelling.model import Schelling, SchellingScenario; s=Schelling(scenario=SchellingScenario(rng=42)); s.step(); print('schelling_ok', len(s.agents))"
+.\scripts\smoke_test.ps1
+```
+
+O manualmente:
+
+```powershell
+.\.venv\Scripts\python.exe -m modelos_modificados.smoke_test
 ```
 
 Resultado esperado:

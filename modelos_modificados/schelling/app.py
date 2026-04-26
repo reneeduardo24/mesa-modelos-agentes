@@ -2,7 +2,7 @@ import os
 
 import solara
 
-from mesa.examples.basic.schelling.model import Schelling, SchellingScenario
+from modelos_modificados.schelling.model import Schelling, SchellingScenario
 from mesa.visualization import (
     Slider,
     SolaraViz,

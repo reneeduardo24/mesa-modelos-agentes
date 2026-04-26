@@ -6,3 +6,6 @@ __pycache__/
 .ipynb_checkpoints/
 mesa-ejecucion/
 mesa/
+*.egg-info/
+build/
+dist/

@@ -309,31 +309,29 @@ Schelling muestra la vista espacial de agentes felices e infelices, la gráfica 
 
 ## 9. Comandos de ejecución
 
-Activar entorno:
+Instalar entorno local desde la raíz del repositorio:
 
 ```powershell
-cd "C:\Users\Rene Eduardo\Documents\Agentes\Mesa\mesa"
-.\.venv\Scripts\Activate.ps1
+cd "C:\Users\Rene Eduardo\Documents\Agentes\Mesa\mesa-modelos-agentes"
+.\scripts\setup.ps1
 ```
 
 Ejecutar Wolf-Sheep:
 
 ```powershell
-cd "C:\Users\Rene Eduardo\Documents\Agentes\Mesa\mesa\mesa\examples\advanced\wolf_sheep"
-solara run app.py
+.\scripts\run_wolf_sheep.ps1
 ```
 
 Ejecutar Schelling:
 
 ```powershell
-cd "C:\Users\Rene Eduardo\Documents\Agentes\Mesa\mesa\mesa\examples\basic\schelling"
-solara run app.py
+.\scripts\run_schelling.ps1
 ```
 
 Validación rápida:
 
 ```powershell
-python -c "from mesa.examples.advanced.wolf_sheep.model import WolfSheep, WolfSheepScenario; w=WolfSheep(scenario=WolfSheepScenario(rng=42)); w.step(); print('wolf_sheep_ok', len(w.agents)); from mesa.examples.basic.schelling.model import Schelling, SchellingScenario; s=Schelling(scenario=SchellingScenario(rng=42)); s.step(); print('schelling_ok', len(s.agents))"
+.\scripts\smoke_test.ps1
 ```
 
 Resultado esperado:
@@ -347,7 +345,7 @@ schelling_ok 310
 
 Capturas de código: `Wolf.feed`, `GrassPatch`, `WolfSheepScenario`, `DataCollector` de Wolf-Sheep, `SchellingAgent`, `SchellingScenario`, `DataCollector` de Schelling, sliders y gráficas en `app.py`.
 
-Capturas de ejecución: terminal con `.venv` activado, terminal con `solara run app.py`, navegador mostrando Wolf-Sheep, navegador mostrando Schelling, gráficas con métricas nuevas y vista espacial de cada modelo.
+Capturas de ejecución: terminal con `.\scripts\setup.ps1`, terminal con los scripts de Solara, navegador mostrando Wolf-Sheep, navegador mostrando Schelling, gráficas con métricas nuevas y vista espacial de cada modelo.
 
 ## 11. Explicación micro-macro
 

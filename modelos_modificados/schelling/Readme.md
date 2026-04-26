@@ -8,13 +8,23 @@ By default, the number of similar neighbors the agents need to be happy is set t
 
 ## How to Run
 
-Install Mesa with recommended dependencies:
+From the repository root, install the local environment:
 
-pip install "mesa[rec]"
+```powershell
+.\scripts\setup.ps1
+```
 
-Then run the example:
+Then run the modified example:
 
-solara run app.py
+```powershell
+.\scripts\run_schelling.ps1
+```
+
+Or manually, with `.venv` already installed:
+
+```powershell
+.\.venv\Scripts\solara.exe run ".\modelos_modificados\schelling\app.py"
+```
 
 Open the displayed local URL in your browser.
 

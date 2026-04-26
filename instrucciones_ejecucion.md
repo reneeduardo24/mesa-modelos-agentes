@@ -1,6 +1,6 @@
 # Instrucciones de ejecución
 
-Esta guía permite reproducir la ejecución de los modelos modificados sin subir el repositorio completo de Mesa a GitHub. El repositorio académico contiene solo los archivos modificados. Para ejecutar, se clona Mesa oficial como entorno local y se copian encima los archivos modificados.
+Esta guía permite reproducir los modelos modificados desde este mismo repositorio. No es necesario clonar ni abrir otro repositorio local de Mesa: Mesa se instala como dependencia dentro de `.venv`.
 
 ## 1. Clonar el repositorio académico
 
@@ -9,60 +9,30 @@ git clone <URL_DEL_REPOSITORIO> mesa-modelos-agentes
 cd mesa-modelos-agentes
 ```
 
-## 2. Crear entorno virtual
+## 2. Instalar dependencias locales
 
 ```powershell
-python -m venv .venv
+.\scripts\setup.ps1
 ```
 
-## 3. Activar entorno virtual
+El script realiza estas acciones:
 
-```powershell
-.\.venv\Scripts\Activate.ps1
-```
+- Crea `.venv` si no existe.
+- Instala este repositorio como paquete editable.
+- Instala Mesa desde GitHub con dependencias recomendadas.
+- Ejecuta el smoke test de ambos modelos.
 
-Si PowerShell bloquea la activación del entorno, usar:
+Si PowerShell bloquea la ejecución de scripts, usar:
 
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-.\.venv\Scripts\Activate.ps1
+.\scripts\setup.ps1
 ```
 
-## 4. Clonar Mesa oficial como entorno de ejecución
+## 3. Ejecutar Wolf-Sheep Predation con Solara
 
 ```powershell
-git clone https://github.com/mesa/mesa.git mesa-ejecucion
-```
-
-## 5. Instalar Mesa y dependencias
-
-```powershell
-cd mesa-ejecucion
-python -m pip install -U pip
-python -m pip install -e ".[rec]"
-python -m pip install pandas numpy matplotlib plotly
-cd ..
-```
-
-## 6. Copiar los modelos modificados sobre Mesa oficial
-
-Copiar Wolf-Sheep Predation:
-
-```powershell
-Copy-Item ".\modelos_modificados\wolf_sheep\agents.py", ".\modelos_modificados\wolf_sheep\model.py", ".\modelos_modificados\wolf_sheep\app.py" -Destination ".\mesa-ejecucion\mesa\examples\advanced\wolf_sheep" -Force
-```
-
-Copiar Schelling Segregation:
-
-```powershell
-Copy-Item ".\modelos_modificados\schelling\agents.py", ".\modelos_modificados\schelling\model.py", ".\modelos_modificados\schelling\app.py" -Destination ".\mesa-ejecucion\mesa\examples\basic\schelling" -Force
-```
-
-## 7. Ejecutar Wolf-Sheep Predation con Solara
-
-```powershell
-cd ".\mesa-ejecucion\mesa\examples\advanced\wolf_sheep"
-solara run app.py
+.\scripts\run_wolf_sheep.ps1
 ```
 
 Abrir en el navegador la URL que muestre Solara, normalmente:
@@ -73,13 +43,10 @@ http://localhost:8765
 
 Para detener el servidor, volver a la terminal y presionar `Ctrl+C`.
 
-## 8. Ejecutar Schelling Segregation con Solara
-
-Desde la raíz del repositorio académico, con el entorno activado:
+## 4. Ejecutar Schelling Segregation con Solara
 
 ```powershell
-cd ".\mesa-ejecucion\mesa\examples\basic\schelling"
-solara run app.py
+.\scripts\run_schelling.ps1
 ```
 
 Abrir en el navegador la URL que muestre Solara, normalmente:
@@ -90,13 +57,12 @@ http://localhost:8765
 
 Para detener el servidor, volver a la terminal y presionar `Ctrl+C`.
 
-## 9. Smoke test
+## 5. Smoke test
 
-Desde la raíz `mesa-ejecucion`, con el entorno activado:
+Desde la raíz del repositorio:
 
 ```powershell
-cd ".\mesa-ejecucion"
-python -c "from mesa.examples.advanced.wolf_sheep.model import WolfSheep, WolfSheepScenario; w=WolfSheep(scenario=WolfSheepScenario(rng=42)); w.step(); print('wolf_sheep_ok', len(w.agents)); from mesa.examples.basic.schelling.model import Schelling, SchellingScenario; s=Schelling(scenario=SchellingScenario(rng=42)); s.step(); print('schelling_ok', len(s.agents))"
+.\scripts\smoke_test.ps1
 ```
 
 Resultado esperado:
@@ -106,7 +72,17 @@ wolf_sheep_ok 533
 schelling_ok 310
 ```
 
-## 10. Sliders esperados en Solara
+## 6. Ejecución manual opcional
+
+Con `.venv` instalado, también se puede ejecutar directamente:
+
+```powershell
+.\.venv\Scripts\python.exe -m modelos_modificados.smoke_test
+.\.venv\Scripts\solara.exe run ".\modelos_modificados\wolf_sheep\app.py"
+.\.venv\Scripts\solara.exe run ".\modelos_modificados\schelling\app.py"
+```
+
+## 7. Sliders esperados en Solara
 
 Wolf-Sheep Predation:
 

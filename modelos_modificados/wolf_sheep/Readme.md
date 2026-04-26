@@ -16,13 +16,23 @@ The model is tests and demonstrates several Mesa concepts and features:
 
 ## How to Run
 
-Install Mesa with recommended dependencies:
+From the repository root, install the local environment:
 
-pip install "mesa[rec]"
+```powershell
+.\scripts\setup.ps1
+```
 
-Then run the example:
+Then run the modified example:
 
-solara run app.py
+```powershell
+.\scripts\run_wolf_sheep.ps1
+```
+
+Or manually, with `.venv` already installed:
+
+```powershell
+.\.venv\Scripts\solara.exe run ".\modelos_modificados\wolf_sheep\app.py"
+```
 
 Open the displayed local URL in your browser.
 

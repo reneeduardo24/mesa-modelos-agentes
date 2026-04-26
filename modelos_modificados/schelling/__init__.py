@@ -1,0 +1,1 @@
+"""Modified Schelling Segregation model."""

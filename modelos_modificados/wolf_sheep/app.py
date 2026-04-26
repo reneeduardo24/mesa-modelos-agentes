@@ -1,5 +1,5 @@
-from mesa.examples.advanced.wolf_sheep.agents import GrassPatch, Sheep, Wolf
-from mesa.examples.advanced.wolf_sheep.model import WolfSheep, WolfSheepScenario
+from modelos_modificados.wolf_sheep.agents import GrassPatch, Sheep, Wolf
+from modelos_modificados.wolf_sheep.model import WolfSheep, WolfSheepScenario
 from mesa.visualization import (
     CommandConsole,
     Slider,

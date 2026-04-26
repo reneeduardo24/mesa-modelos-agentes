@@ -1,7 +1,7 @@
 from mesa import Model
 from mesa.datacollection import DataCollector
 from mesa.discrete_space import OrthogonalMooreGrid
-from mesa.examples.basic.schelling.agents import SchellingAgent
+from modelos_modificados.schelling.agents import SchellingAgent
 from mesa.experimental.scenarios import Scenario
 
 
